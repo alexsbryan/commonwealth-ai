@@ -145,12 +145,12 @@
 1193	shared/crates/sovereign-cli-base
 309	shared/crates/sovereign-cli-base::tests
 19848	shared/crates/sovereign-contracts
-8800	shared/crates/sovereign-contracts::tests
+8834	shared/crates/sovereign-contracts::tests
 25	shared/crates/sovereign-peer-wire
 27	shared/crates/sovereign-time
 13	shared/crates/sovereign-time::tests
 4208	shared/crates/sovereign-turn-client
-1105	shared/crates/sovereign-turn-client::tests
+1108	shared/crates/sovereign-turn-client::tests
 1505	shared/crates/sovereign-workflow
 1213	shared/crates/sovereign-workflow::tests
 4133	shared/crates/understanding-vocab
