@@ -670,8 +670,22 @@ creative    = 4
 # attribution only. `thinking = true` because the GGUF's own template carries
 # `enable_thinking` and `<think>`/`</think>`.
 #
-# Measured on RuggedFox (128 GB Strix Halo, Vulkan): 22.4 tok/s standalone at
-# n_ctx 4096; KV 33.0 MiB per 1k tokens, linear (see note 4e5937bf).
+# Measured on RuggedFox (128 GB Strix Halo, Vulkan), embedded engine: 22.4 tok/s
+# standalone at n_ctx 4096; KV 33.0 MiB per 1k tokens, linear (see note 4e5937bf).
+#
+# TO RUN IT ON llama-server, RuggedFox 2026-11-06 (data: research/engram/ctx-ceiling):
+#   --load-mode mmap   required. auto drops mmap on an integrated GPU
+#                      (ggml-vulkan.cpp:18057), the 26.8 GiB engram goes anonymous,
+#                      and the load needs ~107 GiB before any KV.
+#   --ctx-size 261888  the hard ceiling, not 262144. n_blocks = (n_kv+3)/4 with n_kv
+#                      padded to 256, so 262144 tops RADV's Y dispatch limit of 65535
+#                      and GGML_ASSERT kills the server deep into a prefill.
+# It needs ~100 GiB available: the daemon and anything large stopped. A full window
+# peaks at 95.0 GiB GTT with 10.3 GiB left, prefills at ~80 tok/s (54 min), and
+# generates at 5.3 tok/s, against ~18 tok/s at 2k tokens. An appended turn pays only
+# for its new tokens at 2k depth; full depth is unmeasured.
+# The router preset renders no load-mode (llama_router.rs), so a daemon load is
+# expected to fail the same way; that path has not been run since the swap.
 #
 # NO `capabilities` BLOCK, DELIBERATELY. Capabilities are an OICP claim about
 # answer quality that feeds mesh routing (`oicp_select`), and nothing has
