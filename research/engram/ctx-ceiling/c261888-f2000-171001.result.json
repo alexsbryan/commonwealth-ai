@@ -1,0 +1,42 @@
+{
+ "canary": "623f873d",
+ "canary_recalled": true,
+ "turns": [
+  {
+   "sent": 2000,
+   "decoded": 2000,
+   "cache_n": 0,
+   "first_progress": {
+    "total": 2000,
+    "cache": 0,
+    "processed": 0,
+    "time_ms": 0
+   },
+   "prompt_tok_s": 193.92826128187355,
+   "gen_n": 48,
+   "gen_tok_s": 17.866306806302624,
+   "wall_s": 12.9,
+   "stop_type": "limit",
+   "truncated": false,
+   "text": "623f873d\n```\nThe codeword is 623f873d.\n```\nThe codeword is 623f873d.\n```\nThe"
+  },
+  {
+   "sent": 2080,
+   "decoded": 33,
+   "cache_n": 2047,
+   "first_progress": {
+    "total": 2080,
+    "cache": 2047,
+    "processed": 2047,
+    "time_ms": 0
+   },
+   "prompt_tok_s": 55.86620551653385,
+   "gen_n": 4,
+   "gen_tok_s": 18.017909802343528,
+   "wall_s": 0.8,
+   "stop_type": "limit",
+   "truncated": false,
+   "text": "623f"
+  }
+ ]
+}

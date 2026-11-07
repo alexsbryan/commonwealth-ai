@@ -1,0 +1,13 @@
+{
+ "prompt_tokens_tokenize": 68,
+ "prompt_n_server": 68,
+ "prompt_tok_s": 64.6322708928568,
+ "gen_n": 9,
+ "gen_tok_s": 19.540361838650348,
+ "wall_s": 1.5,
+ "stop_type": "eos",
+ "truncated": false,
+ "canary": "6c36e2b9",
+ "canary_recalled": true,
+ "text": "6c36e2b9"
+}

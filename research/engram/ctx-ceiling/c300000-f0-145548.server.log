@@ -1,0 +1,23 @@
+0.00.085.896 I cmn  common_param: common_params_print_info: verbosity = 3 (adjust with the `-lv N` CLI arg)
+0.00.086.165 W srv  llama_server: -----------------
+0.00.086.167 W srv  llama_server: CORS is set to allow all origins ('*') and no API key is set
+0.00.086.168 W srv  llama_server: this can be a security risk (cross-origin attacks)
+0.00.086.168 W srv  llama_server: more info: https://github.com/ggml-org/llama.cpp/pull/25655
+0.00.086.169 W srv  llama_server: -----------------
+0.00.087.426 I srv    load_model: loading model '/home/alexbryan/dev/commonwealth-ai/sovereign/models/Qwen3.8-Flash-Next/Qwen3.8-Flash-Next-UD-Q4_K_XL-00001-of-00004.gguf'
+0.48.596.275 W llama_context: n_ctx_seq (300032) > n_ctx_train (262144) -- possible training context overflow
+0.49.933.461 I cmn          init: llama threadpool init, n_threads = 16
+0.50.423.510 W srv    load_model: the slot context (300032) exceeds the training context of the model (262144) - capping
+0.51.182.052 I srv    load_model: initializing, n_slots = 1, n_ctx_slot = 262144, kv_unified = 'true'
+0.51.182.175 W srv          init: --cache-idle-slots requires --cache-ram, disabling
+0.51.189.472 I srv          init: chat template supports preserving reasoning, consider enabling it via --reasoning-preserve
+0.51.189.485 I srv  llama_server: model loaded
+0.51.189.488 I srv  llama_server: listening on http://127.0.0.1:9799
+0.51.799.342 I slot get_availabl: id  0 | task -1 | selected slot by LRU, t_last = -1
+0.51.799.395 I slot launch_slot_: id  0 | task 0 | processing task, is_child = 0
+0.53.260.930 I slot print_timing: id  0 | task 0 | prompt eval time =    1052.11 ms /    68 tokens (   15.47 ms per token,    64.63 tokens per second)
+0.53.260.934 I slot print_timing: id  0 | task 0 |        eval time =     409.41 ms /     9 tokens (   51.18 ms per token,    19.54 tokens per second)
+0.53.260.935 I slot print_timing: id  0 | task 0 |       total time =    1461.51 ms /    77 tokens
+0.53.260.936 I slot print_timing: id  0 | task 0 |    graphs reused =          0
+0.53.260.949 I slot      release: id  0 | task 0 | stop processing: n_tokens = 76, truncated = 0
+0.53.272.173 I srv    operator(): operator(): cleaning up before exit...

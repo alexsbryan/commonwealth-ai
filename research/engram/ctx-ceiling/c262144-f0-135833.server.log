@@ -1,0 +1,21 @@
+0.00.027.605 I cmn  common_param: common_params_print_info: verbosity = 3 (adjust with the `-lv N` CLI arg)
+0.00.027.881 W srv  llama_server: -----------------
+0.00.027.882 W srv  llama_server: CORS is set to allow all origins ('*') and no API key is set
+0.00.027.883 W srv  llama_server: this can be a security risk (cross-origin attacks)
+0.00.027.883 W srv  llama_server: more info: https://github.com/ggml-org/llama.cpp/pull/25655
+0.00.027.883 W srv  llama_server: -----------------
+0.00.029.102 I srv    load_model: loading model '/home/alexbryan/dev/commonwealth-ai/sovereign/models/Qwen3.8-Flash-Next/Qwen3.8-Flash-Next-UD-Q4_K_XL-00001-of-00004.gguf'
+0.52.955.571 I cmn          init: llama threadpool init, n_threads = 16
+0.54.092.644 I srv    load_model: initializing, n_slots = 1, n_ctx_slot = 262144, kv_unified = 'true'
+0.54.092.782 W srv          init: --cache-idle-slots requires --cache-ram, disabling
+0.54.098.022 I srv          init: chat template supports preserving reasoning, consider enabling it via --reasoning-preserve
+0.54.098.035 I srv  llama_server: model loaded
+0.54.098.038 I srv  llama_server: listening on http://127.0.0.1:9799
+0.55.121.467 I slot get_availabl: id  0 | task -1 | selected slot by LRU, t_last = -1
+0.55.121.534 I slot launch_slot_: id  0 | task 0 | processing task, is_child = 0
+0.56.511.592 I slot print_timing: id  0 | task 0 | prompt eval time =    1028.45 ms /    66 tokens (   15.58 ms per token,    64.17 tokens per second)
+0.56.511.596 I slot print_timing: id  0 | task 0 |        eval time =     361.59 ms /     8 tokens (   51.66 ms per token,    19.36 tokens per second)
+0.56.511.597 I slot print_timing: id  0 | task 0 |       total time =    1390.04 ms /    74 tokens
+0.56.511.599 I slot print_timing: id  0 | task 0 |    graphs reused =          0
+0.56.511.619 I slot      release: id  0 | task 0 | stop processing: n_tokens = 73, truncated = 0
+0.56.521.846 I srv    operator(): operator(): cleaning up before exit...

@@ -1,0 +1,42 @@
+{
+ "canary": "89537566",
+ "canary_recalled": true,
+ "turns": [
+  {
+   "sent": 2000,
+   "decoded": 2000,
+   "cache_n": 0,
+   "first_progress": {
+    "total": 2000,
+    "cache": 0,
+    "processed": 0,
+    "time_ms": 0
+   },
+   "prompt_tok_s": 196.23411043349293,
+   "gen_n": 48,
+   "gen_tok_s": 17.864351041339628,
+   "wall_s": 12.8,
+   "stop_type": "limit",
+   "truncated": false,
+   "text": "89537566\n</answer>\n</answer>\n</answer>\n</answer>\n</answer>\n</answer>\n</answer>\n</answer>\n</answer>\n</answer>"
+  },
+  {
+   "sent": 2080,
+   "decoded": 84,
+   "cache_n": 1996,
+   "first_progress": {
+    "total": 2080,
+    "cache": 1996,
+    "processed": 1996,
+    "time_ms": 7
+   },
+   "prompt_tok_s": 100.27132944264659,
+   "gen_n": 4,
+   "gen_tok_s": 18.059125577139554,
+   "wall_s": 1.0,
+   "stop_type": "limit",
+   "truncated": false,
+   "text": "8953"
+  }
+ ]
+}
