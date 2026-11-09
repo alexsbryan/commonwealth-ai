@@ -128,6 +128,7 @@ fn main() {
                 convergence: Some(host.convergence),
             },
             grammar: Some(grammar_for),
+            refused: Default::default(),
         })
         .await?;
         for line in &face.banner {

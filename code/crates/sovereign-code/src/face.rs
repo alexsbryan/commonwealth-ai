@@ -16,7 +16,7 @@ use host_kit::mcp::McpDispatcher;
 use sovereign_contracts::ToolRegistry;
 
 pub use code_next_edit::grammar::{Grammar, GrammarLookup};
-pub use mcp_host::{CodeCallLog, CodeTools};
+pub use mcp_host::{CodeCallLog, CodeTools, RefusedTools};
 
 // The atlas identity and store dialer the face uses, moved from
 // sovereign-cli-dev with the face (pb-code-daemon-exit).
@@ -63,6 +63,8 @@ pub struct CodeParts {
     /// filter and symbol lane (pb-meshapp-rest). The stock binary supplies
     /// corpus-engine's; `None` (code alone) leaves both unjudged, by name.
     pub grammar: Option<GrammarLookup>,
+    /// Tools this host names as unavailable; `Default` refuses none.
+    pub refused: RefusedTools,
 }
 
 /// Code, composed: what a host serves and what it holds for its life.
@@ -131,6 +133,7 @@ pub async fn compose(parts: CodeParts) -> Result<CodeFace, String> {
         extra_watchers,
         notes_rail,
         grammar,
+        refused,
     } = parts;
     let mut banner = Vec::new();
     let notes_store = match notes {
@@ -490,6 +493,7 @@ pub async fn compose(parts: CodeParts) -> Result<CodeFace, String> {
             session_id: session_id.clone(),
             feature_root: workspace.clone(),
             indexes_dir: indexes_dir.clone(),
+            refused,
         },
         CodeCallLog {
             matcher: Arc::new(

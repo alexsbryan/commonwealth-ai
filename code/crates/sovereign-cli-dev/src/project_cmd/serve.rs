@@ -15,7 +15,8 @@ const HELP_SERVE: sovereign_cli_base::help::Help = sovereign_cli_base::help::Hel
     sections: &[
         sovereign_cli_base::help::HelpSection::Usage(
             "svrn code mcp [--port <port>] [--data-dir <dir>]\n    \
-             [--sovereign-dir <dir>]",
+             [--stores-dir <dir>] [--sovereign-dir <dir>]\n    \
+             [--refuse <id,id> --refuse-why <text>]",
         ),
         sovereign_cli_base::help::HelpSection::Flags(&[
             ("--port <port>", "Listen port (default: 9741)"),
@@ -24,8 +25,20 @@ const HELP_SERVE: sovereign_cli_base::help::Help = sovereign_cli_base::help::Hel
                 "Index directory (default: ~/.svrnmesh/indexes)",
             ),
             (
+                "--stores-dir <dir>",
+                "Where test_results.db and lint_results.db live (default: the index directory)",
+            ),
+            (
                 "--sovereign-dir <dir>",
                 "Path to .sovereign/ (default: nearest ancestor with .sovereign/)",
+            ),
+            (
+                "--refuse <id,id>",
+                "Tools to leave off the list and refuse by name; needs --refuse-why",
+            ),
+            (
+                "--refuse-why <text>",
+                "What a caller of a refused tool is told",
             ),
         ]),
     ],
@@ -42,6 +55,9 @@ pub(crate) async fn cmd_serve(args: &[String]) -> i32 {
     let mut port: u16 = 9741;
     let mut data_dir: Option<PathBuf> = None;
     let mut sovereign_dir_arg: Option<PathBuf> = None;
+    let mut stores_dir_arg: Option<PathBuf> = None;
+    let mut refuse: Vec<String> = Vec::new();
+    let mut refuse_why: Option<String> = None;
 
     let mut i = 0;
     while i < args.len() {
@@ -66,14 +82,41 @@ pub(crate) async fn cmd_serve(args: &[String]) -> i32 {
                 i += 1;
                 sovereign_dir_arg = args.get(i).map(PathBuf::from);
             }
+            "--stores-dir" => {
+                i += 1;
+                stores_dir_arg = args.get(i).map(PathBuf::from);
+            }
+            "--refuse" => {
+                i += 1;
+                if let Some(v) = args.get(i) {
+                    refuse = v.split(',').map(|id| id.trim().to_string()).collect();
+                }
+            }
+            "--refuse-why" => {
+                i += 1;
+                refuse_why = args.get(i).cloned();
+            }
             _ => {}
         }
         i += 1;
     }
 
+    if !refuse.is_empty() && refuse_why.is_none() {
+        eprintln!("error: --refuse needs --refuse-why: a refused caller is told why");
+        return 1;
+    }
+
     let data_dir = data_dir
         .or_else(default_data_dir)
         .unwrap_or_else(|| PathBuf::from("./sovereign-indexes"));
+    let stores_dir = stores_dir_arg.unwrap_or_else(|| data_dir.clone());
+    if !stores_dir.is_dir() {
+        eprintln!(
+            "error: stores directory does not exist: {}",
+            stores_dir.display()
+        );
+        return 1;
+    }
 
     if !data_dir.exists() {
         eprintln!(
@@ -231,7 +274,7 @@ pub(crate) async fn cmd_serve(args: &[String]) -> i32 {
         .collect();
     let face = match sovereign_code::face::compose(sovereign_code::face::CodeParts {
         indexes_dir: data_dir.clone(),
-        stores_dir: data_dir.clone(),
+        stores_dir,
         notes: Some(Arc::clone(&notes_store)),
         index: Arc::clone(&engine) as Arc<dyn sovereign_code::CodeIndexSource>,
         workspace: Some(repo_root.clone()),
@@ -243,6 +286,10 @@ pub(crate) async fn cmd_serve(args: &[String]) -> i32 {
         // Code alone holds no grammar registry: the editor door names its
         // syntax filter and symbol lane unjudged (pb-meshapp-rest).
         grammar: None,
+        refused: sovereign_code::face::RefusedTools {
+            ids: refuse,
+            why: refuse_why.unwrap_or_default(),
+        },
     })
     .await
     {
