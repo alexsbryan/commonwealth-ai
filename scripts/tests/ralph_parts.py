@@ -729,6 +729,50 @@ class ModelTests(unittest.TestCase):
             self.assertEqual(ralph.parse_roster(None), [])
 
 
+class VariantTests(unittest.TestCase):
+    """Each role's effort follows its model's chain: a worker its `variant`, a
+    review its `review_variant` else `variant`, the director its
+    `resolve_variant` else `review_variant` else `variant`. So a queue can run
+    one model at one effort and another at another (the operator, 2026-11-18:
+    "Max Flash works (from DeepInfra), Opus High does the rest")."""
+
+    MIXED = {"MODEL": "deepinfra/flash", "REVIEW_MODEL": "claude-opus-5-5",
+             "RESOLVE_MODEL": "claude-opus-5-5", "VARIANT": "max",
+             "REVIEW_VARIANT": "high", "RESOLVE_VARIANT": "high"}
+
+    def test_each_role_takes_its_own_variant(self):
+        m = self.MIXED
+        self.assertEqual(ralph.variant_for(m, "build-x", "worker"), "max")
+        self.assertEqual(ralph.variant_for(m, "REVIEW-audit-x", "worker"), "high")
+        self.assertEqual(ralph.variant_for(m, "build-x", "director"), "high")
+
+    def test_an_unset_variant_falls_back_along_the_model_chain(self):
+        only = {"VARIANT": "max"}
+        self.assertEqual(ralph.variant_for(only, "REVIEW-audit-x", "worker"), "max")
+        self.assertEqual(ralph.variant_for(only, "build-x", "director"), "max")
+        review = {"VARIANT": "max", "REVIEW_VARIANT": "high"}
+        self.assertEqual(ralph.variant_for(review, "build-x", "director"), "high")
+        self.assertEqual(ralph.variant_for({}, "build-x", "worker"), "")
+
+    def test_plan_routing_shows_the_review_variant(self):
+        m = self.MIXED
+        self.assertEqual(ralph.select_model_args("build-x", m["MODEL"], m["REVIEW_MODEL"],
+                                                 m["VARIANT"], m["REVIEW_VARIANT"]),
+                         ["--model", "deepinfra/flash", "--variant", "max"])
+        self.assertEqual(ralph.select_model_args("REVIEW-audit-x", m["MODEL"], m["REVIEW_MODEL"],
+                                                 m["VARIANT"], m["REVIEW_VARIANT"]),
+                         ["--model", "claude-opus-5-5", "--variant", "high"])
+
+    def test_a_manifest_declares_them(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            write(tmp, "ralph/next/a/queue.toml",
+                  '[models]\nworker = "w/x"\nvariant = "max"\n'
+                  'review_variant = "high"\nresolve_variant = "high"\n')
+            self.assertEqual(ralph.load_manifest(tmp, "a").models,
+                             {"MODEL": "w/x", "VARIANT": "max",
+                              "REVIEW_VARIANT": "high", "RESOLVE_VARIANT": "high"})
+
+
 class ModelPrecedenceTests(unittest.TestCase):
     def resolved(self, tmp, argv):
         args = ralph.build_parser().parse_args(argv)
@@ -748,7 +792,8 @@ class ModelPrecedenceTests(unittest.TestCase):
                 tmp, ["supervise", "--workdir", tmp, "--queue", "a", "--model", "f/worker",
                       "--review-model", "f/review", "--session-timeout", "60"])
             self.assertEqual(models, {"MODEL": "m/worker", "REVIEW_MODEL": "f/review",
-                                      "RESOLVE_MODEL": "e/resolve", "VARIANT": "high"})
+                                      "RESOLVE_MODEL": "e/resolve", "VARIANT": "high",
+                                      "REVIEW_VARIANT": "", "RESOLVE_VARIANT": ""})
             self.assertEqual(args.session_timeout, 7200)
             self.assertIn("ignoring --model f/worker", said_)
             self.assertIn("ignoring --session-timeout 60", said_)
@@ -759,7 +804,8 @@ class ModelPrecedenceTests(unittest.TestCase):
             args, models, said_ = self.resolved(
                 tmp, ["run", "--workdir", tmp, "--model", "f/worker", "--session-timeout", "7200"])
             self.assertEqual(models, {"MODEL": "f/worker", "REVIEW_MODEL": "e/review",
-                                      "RESOLVE_MODEL": "", "VARIANT": ""})
+                                      "RESOLVE_MODEL": "", "VARIANT": "",
+                                      "REVIEW_VARIANT": "", "RESOLVE_VARIANT": ""})
             self.assertEqual((args.session_timeout, said_), (7200, ""))
 
     def test_models_with_a_queue_rewrites_the_manifest_and_not_the_shared_file(self):
@@ -911,7 +957,8 @@ class Ei7Stage0MigrationTests(unittest.TestCase):
         self.assertEqual((args.label, args.session_timeout), ("ei7-stage0", 7200))
         self.assertEqual(ralph.resolve_models(args, paths),
                          {"MODEL": "claude-opus-5", "REVIEW_MODEL": "claude-opus-5",
-                          "RESOLVE_MODEL": "claude-opus-5", "VARIANT": "high"})
+                          "RESOLVE_MODEL": "claude-opus-5", "VARIANT": "high",
+                          "REVIEW_VARIANT": "", "RESOLVE_VARIANT": ""})
         self.assertEqual(ralph.worker_bin(paths), str(REPO / "scripts/ralph-claude-shim.sh"))
         self.assertEqual(paths.control_dir, "ralph/next/ei7-stage0/ctl")
         for check in ("desktop", "pilot", "py", "campaign", "node"):

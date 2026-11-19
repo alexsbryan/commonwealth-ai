@@ -720,7 +720,8 @@ def waiting_row(queue, parked=frozenset()):
               and not r.id.startswith("HUMAN-") and r.id not in parked]
     return active[0] if len(active) == 1 else None
 
-MODEL_KEYS = ("MODEL", "REVIEW_MODEL", "RESOLVE_MODEL", "VARIANT")
+MODEL_KEYS = ("MODEL", "REVIEW_MODEL", "RESOLVE_MODEL", "VARIANT", "REVIEW_VARIANT",
+              "RESOLVE_VARIANT")
 
 
 def load_models(path):
@@ -870,14 +871,29 @@ def is_review(row):
     return row.id.startswith("REVIEW-") or row.review
 
 
-def select_model_args(row, model, review_model, variant):
+def select_model_args(row, model, review_model, variant, review_variant=""):
     chosen = review_model if (review_model and is_review(row)) else model
+    effort = review_variant if (review_variant and is_review(row)) else variant
     args = []
     if chosen:
         args += ["--model", chosen]
-    if variant:
-        args += ["--variant", variant]
+    if effort:
+        args += ["--variant", effort]
     return args
+
+
+def variant_for(models, row, role):
+    """The one effort decider. A role's variant follows its model's chain
+    (`_model_for`): the director `RESOLVE_VARIANT`, else `REVIEW_VARIANT`, else
+    `VARIANT`; a review `REVIEW_VARIANT`, else `VARIANT`; a worker `VARIANT`. So
+    one queue runs each model at its own effort."""
+    if role == "director":
+        chain = ("RESOLVE_VARIANT", "REVIEW_VARIANT", "VARIANT")
+    elif is_review(row):
+        chain = ("REVIEW_VARIANT", "VARIANT")
+    else:
+        chain = ("VARIANT",)
+    return next((models.get(key) for key in chain if models.get(key)), "")
 
 
 # The checks ralph-check.sh implements itself. A manifest may not redeclare one:
@@ -885,7 +901,8 @@ def select_model_args(row, model, review_model, variant):
 BUILTIN_CHECKS = ("clean", "lint", "test", "testfn", "layer", "env", "docs",
                   "testall", "prepush")
 MANIFEST_MODEL_KEYS = {"worker": "MODEL", "review": "REVIEW_MODEL",
-                       "resolve": "RESOLVE_MODEL", "variant": "VARIANT"}
+                       "resolve": "RESOLVE_MODEL", "variant": "VARIANT",
+                       "review_variant": "REVIEW_VARIANT", "resolve_variant": "RESOLVE_VARIANT"}
 MANIFEST_PATH_KEYS = {"state": "STATE.md", "prompt": "PROMPT.md", "charter": "CHARTER.md",
                       "conflicts": "conflicts.txt", "heavy": "heavy.txt", "control_dir": "ctl"}
 # eutropia's keys in a queue it runs: known by name so ralph-check.sh can still
@@ -997,7 +1014,8 @@ def load_manifest(workdir, name):
 
 
 MODEL_FLAGS = {"MODEL": "model", "REVIEW_MODEL": "review_model",
-               "RESOLVE_MODEL": "resolve_model", "VARIANT": "variant"}
+               "RESOLVE_MODEL": "resolve_model", "VARIANT": "variant",
+               "REVIEW_VARIANT": "review_variant", "RESOLVE_VARIANT": "resolve_variant"}
 
 
 def resolve_models(args, paths):
@@ -2776,7 +2794,7 @@ class Loop:
         prompt = (self._director_prompt(row, entry, cwd, main) if role == "director"
                   else self._worker_prompt(row, entry, cwd, main, notes))
         model_args = (["--model", model] if model else []) + (
-            ["--variant", self.models["VARIANT"]] if self.models["VARIANT"] else [])
+            ["--variant", effort] if (effort := variant_for(self.models, row, role)) else [])
         env.update({"RALPH_RESULT": str(result), "RALPH_BASE": str(base_file),
                     "RALPH_UNIT": row.id, "RALPH_WORKSPACE": str(cwd), "RALPH_PY": str(SELF),
                     "RALPH_AWAIT_MAX": str(self.await_max_s)})
@@ -3603,8 +3621,8 @@ def cmd_promote(args):
 def models_in_manifest(args, paths):
     """`models --queue`: the queue's own `[models]`, never the shared models.env."""
     toml_keys = {v: k for k, v in MANIFEST_MODEL_KEYS.items()}
-    updates = {toml_keys[key]: getattr(args, flag) for key, flag in MODEL_FLAGS.items()
-               if getattr(args, flag)}
+    updates = {toml_keys[key]: getattr(args, flag, None) for key, flag in MODEL_FLAGS.items()
+               if getattr(args, flag, None)}
     if updates:
         write_manifest_models(paths.p(paths.manifest.path), updates)
         say(f"models: wrote [models] {', '.join(updates)} in {paths.manifest.path} — "
@@ -3622,18 +3640,13 @@ def cmd_models(args):
         return models_in_manifest(args, paths)
     file = paths.p(paths.models)
     current = load_models(file)
-    if args.model or args.review_model or args.resolve_model or args.variant:
-        current["MODEL"] = args.model or current.get("MODEL", "")
-        current["REVIEW_MODEL"] = args.review_model or current.get("REVIEW_MODEL", "")
-        current["RESOLVE_MODEL"] = args.resolve_model or current.get("RESOLVE_MODEL", "")
-        current["VARIANT"] = args.variant or current.get("VARIANT", "")
+    if any(getattr(args, flag, None) for flag in MODEL_FLAGS.values()):
+        for key, flag in MODEL_FLAGS.items():
+            current[key] = getattr(args, flag, None) or current.get(key, "")
         file.parent.mkdir(parents=True, exist_ok=True)
         file.write_text(
             "# ralph per-host model configuration (gitignored); written by scripts/ralph.py\n"
-            f"MODEL={current.get('MODEL', '')}\n"
-            f"REVIEW_MODEL={current.get('REVIEW_MODEL', '')}\n"
-            f"RESOLVE_MODEL={current.get('RESOLVE_MODEL', '')}\n"
-            f"VARIANT={current.get('VARIANT', '')}\n")
+            + "".join(f"{key}={current.get(key, '')}\n" for key in MODEL_KEYS))
         if not args.no_restart and args.label:
             job = job_name(paths, args.label)
             try:
@@ -3646,10 +3659,8 @@ def cmd_models(args):
                 else:
                     print(f"{job} is not loaded — the change applies on the next start")
     print(f"models: {paths.models}")
-    print(f"  MODEL={current.get('MODEL') or '<unset>'}")
-    print(f"  REVIEW_MODEL={current.get('REVIEW_MODEL') or '<unset>'}")
-    print(f"  RESOLVE_MODEL={current.get('RESOLVE_MODEL') or '<unset>'}")
-    print(f"  VARIANT={current.get('VARIANT') or '<unset>'}")
+    for key in MODEL_KEYS:
+        print(f"  {key}={current.get(key) or '<unset>'}")
     return 0
 
 def cmd_report(args):
@@ -4197,7 +4208,8 @@ def cmd_plan(args):
     if unit is None:
         print("no ready unit")
         return 0
-    routed = select_model_args(unit, models["MODEL"], models["REVIEW_MODEL"], models["VARIANT"])
+    routed = select_model_args(unit, models["MODEL"], models["REVIEW_MODEL"], models["VARIANT"],
+                               models.get("REVIEW_VARIANT", ""))
     print(f"unit {unit.id} — {' '.join(routed) or 'configured default'}")
     refusal = dispatch_refusal(paths, queue, unit)
     if refusal is not None:
@@ -4238,6 +4250,8 @@ def build_parser():
         p.add_argument("--review-model", default="")
         p.add_argument("--resolve-model", default="")
         p.add_argument("--variant", default="")
+        p.add_argument("--review-variant", default="")
+        p.add_argument("--resolve-variant", default="")
         p.add_argument("--install-launchd", "--install-job", dest="install_launchd",
                        action="store_true", help="launchd on macOS, systemd-run --user on Linux")
 
@@ -4337,6 +4351,8 @@ def build_parser():
     p.add_argument("--review-model", default="")
     p.add_argument("--resolve-model", default="")
     p.add_argument("--variant", default="")
+    p.add_argument("--review-variant", default="")
+    p.add_argument("--resolve-variant", default="")
     p.add_argument("--no-restart", action="store_true")
     p.set_defaults(fn=cmd_models)
 
@@ -4351,6 +4367,8 @@ def build_parser():
     p.add_argument("--review-model", default="")
     p.add_argument("--resolve-model", default="")
     p.add_argument("--variant", default="")
+    p.add_argument("--review-variant", default="")
+    p.add_argument("--resolve-variant", default="")
     p.set_defaults(fn=cmd_plan)
 
     p = sub.add_parser("prompt")

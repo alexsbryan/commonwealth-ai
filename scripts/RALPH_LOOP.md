@@ -169,8 +169,11 @@ a cargo lock of its own.
 (`ralph/PROMPT.base.md` plus the queue's addendum, `{{result}}` among the
 vars), charter, models, checks (`scripts/ralph-check.sh` reads them through
 `check-argv`), `audit_every`, `dispatch_requires` (a row lacking a marker is
-held at dispatch), `scope_file`, and control dir. `ralph.py models` shows or
-sets the models, `plan` prints the queue head and its routing, `report` the
+held at dispatch), `scope_file`, and control dir. `[models]` names a
+`worker`, a `review` and a `resolve` model, and an effort for each: `variant`,
+then `review_variant` and `resolve_variant`. Each falls back along its model's
+chain (`variant_for`), so one queue can run a fast model at max and a strong one
+at high. `ralph.py models` shows or sets the models, `plan` prints the queue head and its routing, `report` the
 director's decisions and their commit ranges, `prompt` the exact worker prompt.
 
 ## Build hygiene
