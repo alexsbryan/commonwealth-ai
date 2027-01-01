@@ -51,9 +51,9 @@ tokio = { workspace = true }
 reqwest = { workspace = true }
 futures = { workspace = true }
 glob = "0.3"
-quick-xml = "0.37"
+quick-xml = "0.42"
 flate2 = "1"
-bzip2 = "0.5"
+bzip2 = "0.6"
 parquet = { workspace = true }
 arrow = { workspace = true }
 toml = { workspace = true }
@@ -64,7 +64,7 @@ lettre = { version = "0.11", features = ["tokio1-rustls-tls", "smtp-transport"],
 # Code Intelligence tools (symbol_lookup / code_search / recent_changes)
 chrono = { version = "0.4", features = ["clock"] }
 # Document parsing (RAG pipeline)
-pdf-extract = "0.7"
+pdf-extract = "0.12"
 # `pdf-extract 0.7.12` writes "unknown glyph name" / "Unicode mismatch"
 # diagnostics with raw `println!` (lib.rs:461,479) — bypasses our
 # tracing layer and floods launchd's `daemon.out` (5MB+ per few hours
@@ -75,17 +75,17 @@ libc = "0.2"
 # HTML body-text extraction for `.html` / `.htm` / `.mhtml` watched
 # folders. Same version as `corpus-engine`'s recipe-driven HTML
 # extractor so the workspace resolves a single `scraper`.
-scraper = "0.20"
+scraper = "0.29"
 # `scraper::Html.tree` is `ego_tree::Tree<Node>`; we walk it directly
 # in `html_body_text` to strip `<script>`/`<style>` subtrees. Already
 # a transitive dep via `scraper` — adding it explicitly so the
 # tree-walk types are nameable in the signatures.
-ego-tree = "0.6"
+ego-tree = "0.11"
 # MIME parser for `.mhtml` (single-file web archive, e.g. SingleFile
 # output, Save Page As → Webpage Complete). We walk the multipart
 # body, take the first `text/html` part, and route it through the
 # same `html_body_text` routine as standalone HTML files.
-mail-parser = "0.10"
+mail-parser = "1.1"
 # EPUB extractor. Apache-2.0 (workspace is MIT — compatible). Reads
 # zip + OPF in memory; no on-disk extraction, preserving the
 # watched-folder read-only-on-source invariant. We walk the spine,
@@ -118,7 +118,7 @@ sha2 = { workspace = true }
 blake3 = "1"
 # Recursive directory walking for the PreScanner; keeps hidden-dir
 # filtering (`.obsidian`, `.git`) a single-call predicate.
-walkdir = "2"
+walkdir = "3"
 # Atomic config-file writes (write-to-temp + rename) in
 # `local_corpus::manager`.
 tempfile = { workspace = true }
@@ -128,7 +128,7 @@ serde_yaml = "0.9"
 # KnowledgeView acquirers (SqliteAcquirer dumps rows to JSONL for the
 # existing Jsonl extractor). Uses the same `bundled` feature as
 # sovereign-store so both crates link against one libsqlite3.
-rusqlite = { version = "0.35", features = ["bundled"] }
+rusqlite = { version = "0.44", features = ["bundled"] }
 # Gitignore-syntax parser for the watched-folder `.sovereignignore`
 # file (spec §5.4 layer 2). Same version as sovereign-mesh so the
 # workspace resolves a single `ignore` across both crates.
@@ -158,10 +158,10 @@ sovereign-store = { workspace = true }
 ort = { version = "=2.0.0-rc.9", optional = true, features = ["ndarray"] }
 # Tensor construction / extraction. 0.16 matches the version ort rc.9
 # resolves (the lockfile pins 0.16.1) — do NOT bump to 0.17 (rc.12 era).
-ndarray = { version = "0.16", optional = true }
+ndarray = { version = "0.17", optional = true }
 # DBNet detection post-processing: `find_contours` on the binarized
 # probability map. Same CV lib the off-the-shelf `oar-ocr` crate uses.
-imageproc = { version = "0.26", optional = true }
+imageproc = { version = "0.27", optional = true }
 # `i_overlay` (polygon offset for detection boxes) was declared here and never
 # named in code; `workspace-hack` already pins it at `4` for every member.
 workspace-hack = { version = "0.1", path = "../../../shared/crates/workspace-hack" }
@@ -189,7 +189,7 @@ paddle-ocr = ["dep:ort", "dep:ndarray", "dep:imageproc"]
 # it activates the `encoding` feature on quick-xml 0.36, which
 # breaks corpus-engine's `Attribute::unescape_value()` call via
 # workspace feature unification.
-zip = { version = "8", default-features = false, features = ["deflate"] }
+zip = { version = "9", default-features = false, features = ["deflate"] }
 uuid = { workspace = true }
 futures = { workspace = true }
 tempfile = { workspace = true }

@@ -35,14 +35,14 @@ serde_json = { workspace = true }
 # `treesitter`: the extraction loops and their grammars. Tree-sitter and the
 # grammar crates are heavy, so default builds skip them — the same gate
 # `corpus-engine` carried before the move.
-tree-sitter = { version = "0.26", optional = true }
+tree-sitter = { version = "0.27", optional = true }
 tree-sitter-language = { version = "0.1", optional = true }
 tree-sitter-rust = { version = "0.24", optional = true }
 tree-sitter-python = { version = "0.25", optional = true }
 streaming-iterator = { version = "0.1", optional = true }
 
 # `stores`: the SQLite-backed `FactStore` (rusqlite is bundled — no system dep).
-rusqlite = { version = "0.35", features = ["bundled"], optional = true }
+rusqlite = { version = "0.44", features = ["bundled"], optional = true }
 tokio = { workspace = true, optional = true }
 
 [features]

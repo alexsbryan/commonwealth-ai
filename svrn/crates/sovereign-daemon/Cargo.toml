@@ -69,9 +69,9 @@ http-body = "1"
 arc-swap = { workspace = true }
 sha2 = { workspace = true }
 tar = "0.4"
-zstd = "0.13"
+zstd = "0.14"
 tokio-util = { version = "0.7", features = ["io", "io-util"] }
-dirs = "5"
+dirs = "6"
 # The composition half of `sovereign-cli-daemon`'s `daemon_cmd` (domains
 # `dm-daemon-cli-composition`, DAEMON_CORE.md §4.1 row 4) reaches these
 # directly now: the watched-folder workflow runtime (`sovereign-workflow`,
@@ -107,14 +107,14 @@ tracing = { workspace = true }
 # verb's filter allowlist, EnvFilter-driven.
 tracing-subscriber = { workspace = true }
 hex = "0.4"
-getrandom = "0.3"
+getrandom = "0.4"
 # The canonical pull's temp-dir suffix (moved from sovereign-mesh with it).
 rand = "0.9"
 sysinfo = "0.35"
 hostname = { workspace = true }
 reqwest = { workspace = true, features = ["stream"] }
 tokio-stream = { version = "0.1", features = ["sync"] }
-if-addrs = "0.13"
+if-addrs = "0.16"
 chrono = { workspace = true }
 tempfile = "3"
 workspace-hack = { version = "0.1", path = "../../../shared/crates/workspace-hack" }

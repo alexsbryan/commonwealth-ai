@@ -51,7 +51,7 @@ host-kit = { workspace = true, features = ["shell"] }
 sovereign-meshapp = { workspace = true }
 sovereign-cli-base = { workspace = true, features = ["corpus-install"] }
 tar = "0.4"
-zstd = "0.13"
+zstd = "0.14"
 # `declare`: write this node's own origin credential to the 0600 secret
 # store. One implementation of where a declaration lives, shared with the
 # acceptor that reads it.
@@ -123,7 +123,7 @@ tracing-subscriber = { workspace = true }
 # the daemon's SSE round events via `bytes_stream()`.
 reqwest = { workspace = true, features = ["stream"] }
 uuid = { workspace = true }
-dirs = "5"
+dirs = "6"
 chrono = { workspace = true }
 sha2 = { workspace = true }
 regex = { workspace = true }
@@ -139,7 +139,7 @@ rand = "0.9"
 #
 # Direct SQLite reads in `awareness_cmd/{entities,reset,timeline}`. Production
 # paths go through StateStore; the diagnostic CLI reads the file.
-rusqlite = { version = "0.35", features = ["bundled"], optional = true }
+rusqlite = { version = "0.44", features = ["bundled"], optional = true }
 workspace-hack = { version = "0.1", path = "../../../shared/crates/workspace-hack" }
 
 [target.'cfg(unix)'.dependencies]

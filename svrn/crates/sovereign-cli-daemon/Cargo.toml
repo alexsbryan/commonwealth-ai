@@ -75,7 +75,7 @@ toml = { workspace = true }
 tracing = { workspace = true }
 tracing-subscriber = { workspace = true }
 reqwest = { workspace = true }
-dirs = "5"
+dirs = "6"
 hostname = { workspace = true }
 tempfile = "3"
 sovereign-contracts = { workspace = true }

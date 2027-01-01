@@ -51,9 +51,9 @@ arc-swap = { workspace = true, optional = true }
 ignore = { version = "0.4", optional = true }
 
 # SQLite-backed result stores (bundled — no system dep).
-rusqlite = { version = "0.35", features = ["bundled"] }
+rusqlite = { version = "0.44", features = ["bundled"] }
 # Filesystem change notifications for the watchers.
-notify = "8"
+notify = "9"
 
 tokio = { workspace = true }
 futures = { workspace = true }

@@ -21,7 +21,7 @@ serde_json = { workspace = true }
 # HTTP client; `RailAct` is the typed wire form the daemon's append door parses.
 reqwest = { workspace = true, optional = true }
 # `prompts` (the home dir under `~` expansion) and `tracing_init`.
-dirs = "5"
+dirs = "6"
 tracing-subscriber = { workspace = true }
 # `deprecation::refuse_retired` traces each refusal.
 tracing = { workspace = true }

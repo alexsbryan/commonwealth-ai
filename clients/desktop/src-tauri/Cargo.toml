@@ -138,7 +138,7 @@ tauri-plugin-deep-link = "2"
 tauri-plugin-updater = "2"
 reqwest = { workspace = true, features = ["stream"] }
 futures = { workspace = true }
-walkdir = "2"
+walkdir = "3"
 dirs = "6"
 # Free-disk probe for the user-facing health check (commands/diagnostics.rs).
 # Same major as commonwealth-discovery so no extra version enters the tree.
@@ -147,11 +147,11 @@ sysinfo = "0.35"
 # `conversations-anthropic` canonical landing path before triggering
 # install. Matches corpus-engine + sovereign-tools workspace pin —
 # deflate-only mirrors the shipping zip variant Anthropic produces.
-zip = { version = "8", default-features = false, features = ["deflate"] }
+zip = { version = "9", default-features = false, features = ["deflate"] }
 # Provenance-preserving PDF export (`commands::export_answer`). Already in
 # the lockfile transitively (pdf-extract) — promoted to a direct dep so the
 # narrow answer+ledger PDF renderer can use it; no new crate, no system lib.
-lopdf = "0.34"
+lopdf = "0.42"
 # Used by `recipe_commands::corpus_import_recipe` to record a
 # tamper-evident sha256 alongside each imported recipe in the
 # user's local registry.
@@ -199,7 +199,7 @@ tempfile = "3"
 # Parses the `#[tauri::command]` surface for tests/command_surface.rs, which
 # generates the typed frontend bridge. Dev-only: no runtime cost, and the
 # commands carry no doc-gen derives.
-syn = { version = "2", features = ["full", "extra-traits"] }
+syn = { version = "3", features = ["full", "extra-traits"] }
 quote = "1"
 
 [lints]

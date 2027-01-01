@@ -15,15 +15,15 @@ serde_json = { workspace = true }
 
 # Join key generation
 blake3 = "1"
-getrandom = "0.3"
+getrandom = "0.4"
 hex = "0.4"
 
 # mDNS
-mdns-sd = "0.12"
+mdns-sd = "0.23"
 # `mdns::group_reach` probes a send to the group per interface with
 # IP_MULTICAST_IF, as mdns-sd sends; already in this closure through
 # mdns-sd, at the version and features it asks for.
-socket2 = { version = "0.5", features = ["all"] }
+socket2 = { version = "0.6", features = ["all"] }
 hostname = { workspace = true }
 
 
@@ -35,7 +35,7 @@ hostname = { workspace = true }
 # old UDP-connect trick only returned the default outbound IP,
 # which on an AP-isolated WiFi was unreachable from peers who
 # could only route via Tailscale.
-if-addrs = "0.13"
+if-addrs = "0.16"
 
 # Hardware detection
 sysinfo = "0.35"

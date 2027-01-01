@@ -24,7 +24,7 @@ description = "The neutral kernel — identity and provenance types owned by no 
 # family needs; anything heavier belongs in a domain crate, not here.
 serde = { workspace = true }
 # Random bytes for `*Id::generate()`. Already a commonwealth-core dep.
-getrandom = { version = "0.3", features = ["wasm_js"] }
+getrandom = { version = "0.4", features = ["wasm_js"] }
 # Hex for the wire forms of ContentHash and the id family. Deliberately a dep
 # rather than a sixth hand-rolled encoder — the census found five already.
 hex = "0.4"
@@ -43,7 +43,7 @@ blake3 = "1"
 # store and ATTESTED_RECORDS' `DocId` already use, with base64url for its
 # RFC 6920 `ni:` rendering. Same versions the workspace already locks.
 sha2 = { workspace = true }
-base64 = "0.22"
+base64 = "0.23"
 # OPTIONAL, behind `wire-fixture`: the refactor factory's stage-6 encoding
 # gate (`sovereign-cli-dev/src/refactor_wire.rs`) computes wire fixtures at
 # runtime through `kernel_types::wire`, the ONE implementation of the
