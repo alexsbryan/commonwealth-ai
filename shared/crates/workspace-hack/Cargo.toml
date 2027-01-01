@@ -22,14 +22,14 @@ axum = { version = "0.8", features = ["macros", "ws"] }
 bytemuck = { version = "1", default-features = false, features = ["extern_crate_alloc"] }
 bytes = { version = "1" }
 chrono = { version = "0.4", features = ["serde"] }
-cipher = { version = "0.4", default-features = false, features = ["block-padding"] }
+cipher = { version = "0.5", default-features = false, features = ["block-padding"] }
 crossbeam-epoch = { version = "0.9" }
 crypto-common = { version = "0.1", default-features = false, features = ["std"] }
 data-encoding = { version = "2" }
-datafusion-execution = { version = "52" }
-deadpool = { version = "0.12", features = ["rt_tokio_1"] }
-deadpool-runtime = { version = "0.1", default-features = false, features = ["tokio_1"] }
-der = { version = "0.7", default-features = false, features = ["oid", "pem", "std"] }
+datafusion-execution = { version = "54" }
+deadpool = { version = "0.13", features = ["rt_tokio_1"] }
+deadpool-runtime = { version = "0.3", default-features = false, features = ["tokio_1"] }
+der = { version = "0.8", default-features = false, features = ["oid", "pem", "std"] }
 deranged = { version = "0.5", features = ["powerfmt", "serde"] }
 digest-93f6ce9d446188ac = { package = "digest", version = "0.10", features = ["mac", "oid", "std"] }
 digest-a6292c17cd707f01 = { package = "digest", version = "0.11", features = ["alloc", "mac", "oid"] }
@@ -52,37 +52,37 @@ hashbrown-9067fe90e8c1f593 = { package = "hashbrown", version = "0.17" }
 hyper = { version = "1", features = ["full"] }
 hyper-util = { version = "0.1", features = ["client-legacy", "client-proxy", "server-auto", "service"] }
 idna = { version = "1" }
-if-addrs = { version = "0.13", default-features = false, features = ["link-local"] }
+if-addrs = { version = "0.16", default-features = false, features = ["link-local"] }
 indexmap = { version = "2" }
-inout = { version = "0.1", default-features = false, features = ["block-padding"] }
-jiff = { version = "0.2", features = ["serde"] }
+inout = { version = "0.2", default-features = false, features = ["block-padding"] }
+jiff = { version = "1.1", features = ["serde"] }
 lance = { version = "4" }
-lance-datafusion = { version = "4", default-features = false, features = ["geo"] }
-lance-index = { version = "4", default-features = false, features = ["geo"] }
+lance-datafusion = { version = "13", default-features = false, features = ["geo"] }
+lance-index = { version = "13", default-features = false, features = ["geo"] }
 lance-io = { version = "4", default-features = false, features = ["aws", "azure", "gcp", "huggingface", "oss", "tencent"] }
 lazy_static = { version = "1", default-features = false, features = ["spin_no_std"] }
 log = { version = "0.4", default-features = false, features = ["std"] }
-lzma-rust2 = { version = "0.16", default-features = false, features = ["encoder", "optimization", "std"] }
+lzma-rust2 = { version = "0.27", default-features = false, features = ["encoder", "optimization", "std"] }
 matrixmultiply = { version = "0.3", features = ["cgemm", "threading"] }
 memchr = { version = "2" }
-miniz_oxide = { version = "0.8", features = ["simd"] }
-ndarray = { version = "0.16", features = ["matrixmultiply-threading"] }
-num-bigint = { version = "0.4" }
+miniz_oxide = { version = "0.9", features = ["simd"] }
+ndarray = { version = "0.17", features = ["matrixmultiply-threading"] }
+num-bigint = { version = "0.5" }
 num-complex = { version = "0.4" }
 num-integer = { version = "0.1", features = ["i128"] }
 num-iter = { version = "0.1", default-features = false, features = ["i128"] }
 num-traits = { version = "0.2", features = ["i128", "libm"] }
-object_store = { version = "0.12", features = ["aws", "azure", "gcp"] }
+object_store = { version = "0.14", features = ["aws", "azure", "gcp"] }
 once_cell = { version = "1" }
 percent-encoding = { version = "2" }
 petgraph = { version = "0.8" }
-phf_shared = { version = "0.10" }
-pkcs8 = { version = "0.10", default-features = false, features = ["encryption", "pem", "std"] }
+phf_shared = { version = "0.14" }
+pkcs8 = { version = "0.11", default-features = false, features = ["encryption", "pem", "std"] }
 portable-atomic = { version = "1", features = ["serde"] }
 proc-macro2 = { version = "1", features = ["span-locations"] }
 prost = { version = "0.14" }
 prost-types = { version = "0.14" }
-quick-xml = { version = "0.37", features = ["serialize"] }
+quick-xml = { version = "0.42", features = ["serialize"] }
 quote = { version = "1" }
 rand = { version = "0.8", features = ["small_rng"] }
 rand_core = { version = "0.6", default-features = false, features = ["std"] }
@@ -97,7 +97,7 @@ rustls-webpki = { version = "0.103", default-features = false, features = ["aws-
 serde = { version = "1", features = ["alloc", "derive", "rc"] }
 serde_core = { version = "1", features = ["alloc", "rc"] }
 serde_json = { version = "1", features = ["preserve_order", "raw_value"] }
-sevenz-rust2 = { version = "0.21", default-features = false, features = ["bzip2", "compress", "util"] }
+sevenz-rust2 = { version = "0.30", default-features = false, features = ["bzip2", "compress", "util"] }
 sha2-93f6ce9d446188ac = { package = "sha2", version = "0.10", features = ["oid"] }
 sha2-a6292c17cd707f01 = { package = "sha2", version = "0.11" }
 signature = { version = "2", default-features = false, features = ["digest", "rand_core", "std"] }
@@ -106,19 +106,19 @@ simdutf8 = { version = "0.1", features = ["aarch64_neon"] }
 slab = { version = "0.4" }
 smallvec = { version = "1", default-features = false, features = ["const_new"] }
 socket2 = { version = "0.6", default-features = false, features = ["all"] }
-spin = { version = "0.9" }
-spki = { version = "0.7", default-features = false, features = ["pem", "std"] }
+spin = { version = "0.10" }
+spki = { version = "0.8", default-features = false, features = ["pem", "std"] }
 stable_deref_trait = { version = "1" }
 subtle = { version = "2", features = ["const-generics"] }
-syn = { version = "2", features = ["extra-traits", "fold", "full", "visit", "visit-mut"] }
+syn = { version = "3", features = ["extra-traits", "fold", "full", "visit", "visit-mut"] }
 sync_wrapper = { version = "1", default-features = false, features = ["futures"] }
 time = { version = "0.3", features = ["local-offset", "macros", "serde-well-known"] }
 tokio = { version = "1", features = ["full", "test-util"] }
 tokio-rustls = { version = "0.26", default-features = false, features = ["logging", "ring", "tls12"] }
 tokio-stream = { version = "0.1", features = ["sync"] }
 tokio-util = { version = "0.7", features = ["codec", "io-util", "rt"] }
-toml_datetime = { version = "0.6", default-features = false, features = ["serde"] }
-toml_edit = { version = "0.20", features = ["serde"] }
+toml_datetime = { version = "1.1", default-features = false, features = ["serde"] }
+toml_edit = { version = "0.22", features = ["serde"] }
 tower = { version = "0.5", default-features = false, features = ["log", "make", "util"] }
 tracing = { version = "0.1", features = ["log"] }
 tracing-core = { version = "0.1" }
@@ -128,8 +128,8 @@ url = { version = "2", features = ["serde"] }
 uuid = { version = "1", features = ["js", "serde", "v4"] }
 zerocopy = { version = "0.8", default-features = false, features = ["derive", "simd"] }
 zeroize = { version = "1", features = ["derive"] }
-zip = { version = "8", default-features = false, features = ["deflate"] }
-zstd = { version = "0.13", features = ["experimental", "zstdmt"] }
+zip = { version = "9", default-features = false, features = ["deflate"] }
+zstd = { version = "0.14", features = ["experimental", "zstdmt"] }
 zstd-safe = { version = "7", default-features = false, features = ["arrays", "experimental", "legacy", "std", "zdict_builder", "zstdmt"] }
 zstd-sys = { version = "2", default-features = false, features = ["experimental", "legacy", "std", "zdict_builder", "zstdmt"] }
 
@@ -151,7 +151,7 @@ log = { version = "0.4", default-features = false, features = ["std"] }
 memchr = { version = "2" }
 once_cell = { version = "1" }
 petgraph = { version = "0.8" }
-phf_shared = { version = "0.10" }
+phf_shared = { version = "0.14" }
 proc-macro2 = { version = "1", features = ["span-locations"] }
 prost = { version = "0.14" }
 prost-types = { version = "0.14" }
@@ -164,11 +164,11 @@ regex-syntax = { version = "0.8" }
 serde = { version = "1", features = ["alloc", "derive", "rc"] }
 serde_core = { version = "1", features = ["alloc", "rc"] }
 serde_json = { version = "1", features = ["preserve_order", "raw_value"] }
-syn = { version = "2", features = ["extra-traits", "fold", "full", "visit", "visit-mut"] }
+syn = { version = "3", features = ["extra-traits", "fold", "full", "visit", "visit-mut"] }
 time = { version = "0.3", features = ["local-offset", "macros", "serde-well-known"] }
 time-macros = { version = "0.2", default-features = false, features = ["formatting", "parsing", "serde"] }
-toml_datetime = { version = "0.6", default-features = false, features = ["serde"] }
-toml_edit = { version = "0.20", features = ["serde"] }
+toml_datetime = { version = "1.1", default-features = false, features = ["serde"] }
+toml_edit = { version = "0.22", features = ["serde"] }
 zerocopy = { version = "0.8", default-features = false, features = ["derive", "simd"] }
 
 [target.x86_64-unknown-linux-gnu.dependencies]
@@ -188,7 +188,7 @@ once_cell = { version = "1", default-features = false, features = ["critical-sec
 rustix = { version = "1", features = ["fs"] }
 tokio-rustls = { version = "0.26", default-features = false, features = ["early-data"] }
 tower = { version = "0.5", default-features = false, features = ["retry", "timeout"] }
-tower-http = { version = "0.6", features = ["cors", "decompression-br", "decompression-gzip", "follow-redirect", "timeout"] }
+tower-http = { version = "0.7", features = ["cors", "decompression-br", "decompression-gzip", "follow-redirect", "timeout"] }
 
 [target.x86_64-unknown-linux-gnu.build-dependencies]
 bitflags = { version = "2", default-features = false, features = ["std"] }
@@ -218,7 +218,7 @@ objc2-system-configuration = { version = "0.3" }
 once_cell = { version = "1", default-features = false, features = ["critical-section"] }
 tokio-rustls = { version = "0.26", default-features = false, features = ["early-data"] }
 tower = { version = "0.5", default-features = false, features = ["retry", "timeout"] }
-tower-http = { version = "0.6", features = ["cors", "decompression-br", "decompression-gzip", "follow-redirect", "timeout"] }
+tower-http = { version = "0.7", features = ["cors", "decompression-br", "decompression-gzip", "follow-redirect", "timeout"] }
 
 [target.aarch64-apple-darwin.build-dependencies]
 bitflags = { version = "2", default-features = false, features = ["std"] }

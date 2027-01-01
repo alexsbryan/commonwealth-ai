@@ -53,7 +53,7 @@ oicp-types = { workspace = true }
 kernel-types = { workspace = true }
 # The `/v1/mesh/kv` wire encodes a value as base64 — already in the closure
 # through commonwealth-state, at the one version the workspace holds.
-base64 = "0.22"
+base64 = "0.23"
 bytes = { workspace = true }
 # The node key's type. Already in commonwealth-transport's closure, so
 # naming it here adds nothing a lift has to carry.

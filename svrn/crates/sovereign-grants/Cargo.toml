@@ -14,7 +14,7 @@ corpus-index = { workspace = true }
 sovereign-contracts = { workspace = true }
 serde = { workspace = true }
 serde_json = { workspace = true }
-dirs = "5"
+dirs = "6"
 anyhow = { workspace = true }
 tokio = { workspace = true }
 tracing = { workspace = true }

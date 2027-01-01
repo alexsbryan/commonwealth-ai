@@ -128,12 +128,12 @@ tracing-subscriber = { workspace = true }
 reqwest = { workspace = true }
 uuid = { workspace = true }
 arc-swap = { workspace = true }
-dirs = "5"
+dirs = "6"
 chrono = { workspace = true }
 sha2 = { workspace = true }
 regex = { workspace = true }
 tempfile = { workspace = true }
-which = "7"
+which = "8"
 hostname = { workspace = true }
 workspace-hack = { version = "0.1", path = "../../../shared/crates/workspace-hack" }
 

@@ -48,11 +48,11 @@ tracing = { workspace = true }
 tracing-subscriber = { workspace = true }
 reqwest = { workspace = true, features = ["stream"] }
 uuid = { workspace = true }
-dirs = "5"
+dirs = "6"
 sha2 = { workspace = true }
 tar = "0.4"
-zstd = "0.13"
-which = "7"
+zstd = "0.14"
+which = "8"
 hostname = { workspace = true }
 hex = "0.4"
 workspace-hack = { version = "0.1", path = "../../../shared/crates/workspace-hack" }
@@ -66,7 +66,7 @@ ed25519-dalek = { workspace = true }
 thiserror = { workspace = true }
 chrono = { workspace = true }
 rand = "0.9"
-fast_qr = { version = "=0.14.0", default-features = false, features = ["svg"] }
+fast_qr = { version = "=0.15.0", default-features = false, features = ["svg"] }
 tempfile = { workspace = true }
 
 [dev-dependencies]

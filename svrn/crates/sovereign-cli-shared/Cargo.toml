@@ -11,7 +11,7 @@ description = "CLI plumbing shared between the svrn CLI binaries."
 # pb-code-cli-base (the model is the code program's, sovereign-cli-dev).
 
 [dependencies]
-dirs = "5"
+dirs = "6"
 # The flag-surface derive. Every `sovereign-cli-*` binary that declares its
 # flags as a struct reaches `flag_surface::parse` through here, so the seam has
 # ONE home rather than one per CLI crate (§10.6). ~11 transitive crates against

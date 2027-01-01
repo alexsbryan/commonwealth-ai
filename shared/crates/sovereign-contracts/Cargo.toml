@@ -39,7 +39,7 @@ tracing = { workspace = true }
 uuid = { workspace = true }
 chrono = { workspace = true }
 # Home-dir + platform config-dir resolution for setup_config's path helpers.
-dirs = "5"
+dirs = "6"
 # `recipe::url_template` placeholder substitution. (It used to also carry
 # `recipe::sections`, corpus-engine's section detectors — those moved DOWN to
 # the `corpus-engine-sections` leaf on 2026-08-20 so the knowledge layer stops
@@ -56,8 +56,8 @@ reqwest = { workspace = true }
 # versions `sovereign-pods` carries, so `lock-gate` sees no skew: `ring` (via
 # `rcgen`) is already in this crate's closure through `reqwest`'s rustls-tls.
 ed25519-dalek = { workspace = true }
-rcgen = "0.13"
-base64 = "0.22"
+rcgen = "0.14"
+base64 = "0.23"
 rand = "0.9"
 hex = "0.4"
 

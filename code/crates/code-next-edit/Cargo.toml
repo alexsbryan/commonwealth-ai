@@ -19,7 +19,7 @@ sovereign-contracts = { workspace = true }
 # The parser engine for the syntax + symbol lanes. The GRAMMARS come through
 # `grammar::GrammarLookup` from the host's registry — this is only the
 # engine that runs them, so `.tsx` vs `.ts` stays decided in one place.
-tree-sitter = "0.26"
+tree-sitter = "0.27"
 serde = { workspace = true }
 serde_json = { workspace = true }
 tokio = { workspace = true }

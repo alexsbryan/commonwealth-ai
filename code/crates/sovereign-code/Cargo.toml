@@ -58,7 +58,7 @@ host-kit = { workspace = true, features = ["shell", "mcp", "task"], optional = t
 reqwest = { workspace = true, optional = true }
 # SpecWatcher (spec_watcher.rs, moved from sovereign-tools with the spec gate
 # it invalidates, phase-b pb-code-freshness). Same major as the reindexer's.
-notify = "8"
+notify = "9"
 workspace-hack = { version = "0.1", path = "../../../shared/crates/workspace-hack" }
 
 [features]

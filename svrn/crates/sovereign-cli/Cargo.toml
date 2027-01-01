@@ -80,9 +80,9 @@ toml = { workspace = true }
 tracing = { workspace = true }
 reqwest = { workspace = true }
 uuid = { workspace = true }
-dirs = "5"
+dirs = "6"
 hex = "0.4"
-which = "7"
+which = "8"
 # `reach::locate_sibling` — the one sibling locator the `*_bin` exec
 # dispatchers call. A [[package_leaf]], so the edge is free.
 sovereign-turn-client = { workspace = true }
@@ -93,7 +93,7 @@ regex = { workspace = true }
 # CLI paths go through StateStore. (`awareness_cmd` was the other reader until
 # 2026-08-21; it moved to sovereign-cli-llm and took its own copy of this dep
 # with it, so this stays non-optional for memory_cmd alone.)
-rusqlite = { version = "0.35", features = ["bundled"] }
+rusqlite = { version = "0.44", features = ["bundled"] }
 workspace-hack = { version = "0.1", path = "../../../shared/crates/workspace-hack" }
 # `libc` is used by `serve_cmd` for `kill -TERM` via /bin/kill and by
 # `stop_cmd` for `process_alive`. Unix-only.

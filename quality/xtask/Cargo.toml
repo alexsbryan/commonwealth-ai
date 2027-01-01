@@ -42,7 +42,7 @@ workspace-hack = { version = "0.1", path = "../../shared/crates/workspace-hack" 
 # The `covers:` tag scanner's AST reader. Same version/features as
 # corpus-engine's and kernel-types' were (ARCH §8.2 — one version per
 # third-party crate across the workspace).
-syn = { version = "2", features = ["full", "extra-traits"] }
+syn = { version = "3", features = ["full", "extra-traits"] }
 quote = "1"
 # `tests/mcp_method_census.rs` reads the MCP method set from its one home
 # (phase-b pb-mcp) to scan the workspace for string matches on it.
